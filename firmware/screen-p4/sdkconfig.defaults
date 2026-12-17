@@ -1,0 +1,36 @@
+# Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3: ESP32-P4 (32 MB flash, 32 MB
+# PSRAM in the chip package), 480x800 MIPI-DSI panel shown on its side
+# as 800x480. Settings copied from bedside-display-p4, minus WiFi, audio
+# and speech.
+CONFIG_IDF_TARGET="esp32p4"
+
+CONFIG_ESPTOOLPY_FLASHSIZE_32MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="32MB"
+
+CONFIG_SPIRAM=y
+
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_FREERTOS_HZ=1000
+
+# LVGL 9, 16-bit colour (logo_img.c is RGB565), font for the text line.
+CONFIG_LV_COLOR_DEPTH_16=y
+CONFIG_LV_FONT_MONTSERRAT_20=y
+CONFIG_LV_USE_CLIB_MALLOC=y
+CONFIG_LV_USE_CLIB_STRING=y
+CONFIG_LV_USE_CLIB_SPRINTF=y
+
+# The bedside 4.3-inch board carries a revision 3.2 chip; a build for
+# the older revisions will not start on it.
+CONFIG_ESP32P4_SELECTS_REV_LESS_V3=n
+CONFIG_ESP32P4_REV_MIN_300=y
+
+
+# Drum screen: bigger font for the button label.
+CONFIG_LV_FONT_MONTSERRAT_28=y
+
+
+# Wi-Fi is the on-board ESP32-C6, reached over SDIO (as bedside-display-p4).
+CONFIG_SLAVE_IDF_TARGET_ESP32C6=y

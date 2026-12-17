@@ -1,0 +1,11 @@
+dependencies:
+  # Waveshare's board package: screen (ST7701 over MIPI-DSI), touch,
+  # backlight. Brings in LVGL 9.5 and needs ESP-IDF 5.4 or newer. Same
+  # version as bedside-display-p4, which is known to work on this board.
+  waveshare/esp32_p4_wifi6_touch_lcd_4_3: "1.0.1"
+  # The P4 has no radio; Wi-Fi runs on the board's ESP32-C6 over SDIO.
+  # Same versions as bedside-display-p4.
+  espressif/esp_wifi_remote: "0.14.*"
+  espressif/esp_hosted: "1.4.*"
+  idf:
+    version: ">=5.4"

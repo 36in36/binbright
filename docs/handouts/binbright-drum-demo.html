@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BinBright drum demo</title>
+<style>
+  @page { size: letter; margin: 0.5in; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1b1b1b; margin: 0; }
+  .page { height: 10in; page-break-after: always; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 30px; margin: 0 0 2px; color: #2e7d32; }
+  .sub { font-size: 15px; color: #555; margin-bottom: 14px; }
+  .hero { flex: 0 0 auto; text-align: center; border: 1px solid #ddd; border-radius: 10px; padding: 10px; }
+  .hero img { max-height: 3.9in; max-width: 100%; }
+  .cap { font-size: 13px; color: #444; margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .cell { border: 1px solid #ddd; border-radius: 10px; padding: 8px; text-align: center; }
+  .cell img { height: 1.25in; max-width: 100%; object-fit: contain; }
+  .cell b { display: block; font-size: 14px; margin-top: 4px; }
+  .cell span { font-size: 12px; color: #555; }
+  h2 { font-size: 19px; color: #2e7d32; margin: 14px 0 6px; border-bottom: 2px solid #c8e6c9; padding-bottom: 2px; }
+  ol { margin: 0; padding-left: 22px; font-size: 14.5px; line-height: 1.45; }
+  li { margin-bottom: 5px; }
+  table { border-collapse: collapse; font-size: 14.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #bbb; padding: 4px 10px; }
+  th { background: #e8f5e9; }
+  code { background: #f1f1f1; padding: 0 4px; border-radius: 3px; font-size: 13.5px; }
+  .warn { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 6px 10px; font-size: 14px; margin-top: 8px; }
+  .tips { font-size: 14px; line-height: 1.45; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <h1>BinBright: tap the screen, turn the drum</h1>
+  <div class="sub">Composter drum demo. All parts print on the Bambu H2S (plate 340 × 320 mm).</div>
+  <div class="hero">
+    <img src="cup-149mm-gear80.svg" alt="Drum cup with 80-tooth gear">
+    <div class="cap"><b>The drum cup</b>: the jar sits in it; the 80-tooth ring is driven by the motor's 20-tooth pinion</div>
+  </div>
+  <div class="grid">
+    <div class="cell"><img src="pinion-gear20-5mmD.svg" alt=""><b>Pinion, 20 teeth</b><span>44 × 44 × 22 mm, on the motor shaft</span></div>
+    <div class="cell"><img src="stand-drive-frame.svg" alt=""><b>Stand drive frame</b><span>164 × 200 × 24 mm, holds motor + axle</span></div>
+    <div class="cell"><img src="stand-side-frame.svg" alt=""><b>Stand side frame</b><span>137 × 138 × 10 mm</span></div>
+    <div class="cell"><img src="stand-tie-bar.svg" alt=""><b>Stand tie bar</b><span>200 × 20 × 10 mm</span></div>
+    <div class="cell"><img src="bolt-head-spacer-10mm.svg" alt=""><b>Bolt-head spacer</b><span>18 × 18 × 10 mm</span></div>
+    <div class="cell"><img src="stand-axle-spacer.svg" alt=""><b>Axle spacer</b><span>11 × 11 × 3.5 mm</span></div>
+  </div>
+</section>
+
+<section class="page">
+  <h1>How the demo works</h1>
+  <div class="sub">The screen sends "turn" over a wire. The motor turns the small gear 4 times, which turns the big cup once (20 teeth to 80).</div>
+
+  <h2>1. Test the motor by itself</h2>
+  <ol>
+    <li>Plug the motor board into the PC by USB and turn on its <b>12 V</b> supply.</li>
+    <li>Open a serial monitor on its COM port at <b>115200</b> and press reset. It prints <code>ready</code>.</li>
+    <li>Type <code>d 1</code> and press Enter. The drum makes one full turn (about 13 seconds), then it prints <code>done</code>.</li>
+    <li>Other commands: <code>r 1</code> = one motor turn, <code>s 3000</code> = slower and stronger, <code>x</code> = let the motor go limp.</li>
+  </ol>
+
+  <h2>2. Connect the screen (3 wires)</h2>
+  <table>
+    <tr><th>Screen, 40-pin header</th><th></th><th>Motor board</th></tr>
+    <tr><td>pin 37 (GPIO47, sends)</td><td>→</td><td>GPIO16 (listens)</td></tr>
+    <tr><td>pin 39 (GPIO48, listens)</td><td>←</td><td>GPIO17 (sends)</td></tr>
+    <tr><td>pin 40 (GND)</td><td>—</td><td>GND</td></tr>
+  </table>
+  <div class="warn">Each board gets its own USB power. <b>Never connect the two 5 V pins.</b> Both boards are 3.3 V, so no adapter is needed.</div>
+
+  <h2>3. Tap to turn</h2>
+  <ol>
+    <li>Power both boards. The screen shows a <b>Turn the drum</b> button.</li>
+    <li>Tap it. The button hides while the drum turns once.</li>
+    <li>When the motor board sends <code>done</code>, the button comes back. Tap again!</li>
+  </ol>
+
+  <h2>If it doesn't work</h2>
+  <div class="tips">
+    <b>Tap does nothing:</b> swap the two signal wires (pins 37 and 39). That's the usual mix-up. Then check GND.<br>
+    <b>Motor hums but doesn't turn:</b> slow it down with <code>s 3000</code>, and check the gears aren't jammed or rubbing the legs.<br>
+    <b>Motor doesn't move at all:</b> is the 12 V on?<br>
+    <b>Gears slip or click:</b> the pinion and the cup's ring need to mesh fully. Push the motor closer to the cup.
+  </div>
+</section>
+
+</body>
+</html>

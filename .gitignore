@@ -1,0 +1,15 @@
+# ESP-IDF build output and downloaded components
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+*.bak*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local secrets, never commit
+.env
+*.secret

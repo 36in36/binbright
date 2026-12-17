@@ -1,0 +1,7 @@
+menu "BinBright splash"
+
+    config BINBRIGHT_SPLASH_TEXT
+        string "Line under the logo (empty for none)"
+        default "Composter starting up"
+
+endmenu
